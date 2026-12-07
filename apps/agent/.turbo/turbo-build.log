@@ -1,0 +1,4 @@
+
+> @forge/agent@0.0.0 build /workspace/apps/agent
+> tsc -p tsconfig.build.json
+

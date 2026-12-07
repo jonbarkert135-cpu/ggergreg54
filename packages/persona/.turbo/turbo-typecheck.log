@@ -1,0 +1,4 @@
+
+> @forge/persona@0.0.0 typecheck /workspace/packages/persona
+> tsc --noEmit
+

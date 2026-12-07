@@ -1,0 +1,11 @@
+{
+  "name": "@forge/evals",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint src --no-error-on-unmatched-pattern || eslint . --no-error-on-unmatched-pattern",
+    "typecheck": "echo 'no ts yet' && exit 0",
+    "test": "echo 'evals run in persona phase (P-04xx)' && exit 0"
+  }
+}

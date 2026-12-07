@@ -1,0 +1,5 @@
+
+> @forge/evals@0.0.0 test /workspace/evals
+> echo 'evals run in persona phase (P-04xx)' && exit 0
+
+evals run in persona phase (P-04xx)

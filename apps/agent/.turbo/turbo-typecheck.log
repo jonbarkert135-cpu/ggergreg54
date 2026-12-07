@@ -1,0 +1,4 @@
+
+> @forge/agent@0.0.0 typecheck /workspace/apps/agent
+> tsc --noEmit
+
