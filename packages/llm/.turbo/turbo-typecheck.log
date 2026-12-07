@@ -1,0 +1,4 @@
+
+> @forge/llm@0.0.0 typecheck /workspace/packages/llm
+> tsc --noEmit
+

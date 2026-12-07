@@ -1,0 +1,11 @@
+
+> @forge/llm@0.0.0 test /workspace/packages/llm
+> vitest run --passWithNoTests
+
+
+ RUN  v2.1.9 /workspace/packages/llm
+
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+No test files found, exiting with code 0
+
+exclude:  **/node_modules/**, **/dist/**, **/cypress/**, **/.{idea,git,cache,output,temp}/**, **/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*

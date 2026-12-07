@@ -1,28 +1,45 @@
-# Forge: пакет для разработки AI-чата с песочницей через Codex
+# Forge
 
-Forge: рабочее кодовое имя. Меняется в одном месте (`BRAND_NAME` в конфиге, промпт P-0003).
+AI-ассистент в браузере (как ChatGPT/Claude) на DeepSeek, с персональной Linux-песочницей для работы с файлами любого формата. Рабочее кодовое имя; меняется через `BRAND_NAME` (`packages/shared/src/brand.ts`).
 
-## Что внутри
+## Структура
+```
+apps/web        Next.js (App Router), Tailwind, shadcn/ui — фронтенд
+apps/agent      Fastify: агентный цикл, SSE-стриминг
+packages/db     Drizzle + PostgreSQL (схема, миграции)
+packages/shared бренд, дизайн-токены, zod-валидация env
+packages/llm    провайдеры моделей (DeepSeek, OpenAI-compatible)
+packages/sandbox SandboxProvider + E2B, шаблон образа
+packages/persona системный промпт и стиль (версии)
+evals/          тесты качества ответов
+infra/          docker-compose (Postgres, Redis, MinIO), деплой
+docs/           продукт, архитектура, дизайн, экономика, DECISIONS.md
+persona/        манера речи: тесты, анализ, промпт v0, оценка
+prompts/        154 промпта для Codex по фазам (начать с prompts/INDEX.md)
+.agents/skills/ скиллы проекта для Codex
+```
 
-| Папка / файл | Что это |
-|---|---|
-| `docs/01_market.md` | Анализ рынка: есть ли такое, кто конкуренты, где ниша |
-| `docs/02_corrections.md` | Где в идее логическая или математическая ошибка и что я предлагаю вместо |
-| `docs/03_product_spec.md` | Продукт: что видит пользователь, функции по этапам |
-| `docs/04_architecture.md` | Техническая архитектура и выбор технологий |
-| `docs/05_economics.md` | Себестоимость запроса, песочницы, локальной модели (цифры из расчёта) |
-| `docs/06_design.md` | Цвета, шрифты, дизайн-токены |
-| `docs/07_skills_setup.md` | Какие скиллы ставить в Codex (ECC, Ponytail и др.) и как |
-| `persona/` | Всё про «манеру Claude»: 60 тестовых запросов, промпт анализа, стартовый системный промпт v0, оценка |
-| `prompts/` | 154 промпта для Codex по фазам, по порядку |
-| `repo_seed/` | Стартовые файлы репозитория: `AGENTS.md`, правила, место под скиллы |
+## Быстрый старт (локально)
+Требуются Node ≥ 20, pnpm (corepack enable), Docker.
 
-## Как пользоваться
+```bash
+cp .env.example .env               # 1. заполни DEEPSEEK_API_KEY, E2B_API_KEY
+pnpm install                       # 2. зависимости
+pnpm infra:up                      # 3. Postgres 16 + Redis 7 + MinIO (healthchecks)
+pnpm db:migrate                    # 4. миграции (когда появится схема, фаза 02)
+pnpm dev                           # 5. web :3000 + agent :3001
+```
 
-1. Создай пустой репозиторий на GitHub, скопируй туда содержимое `repo_seed/` и папки `docs/`, `persona/`.
-2. Поставь скиллы по `docs/07_skills_setup.md`.
-3. Параллельно (это можно делать сразу): прогони 60 запросов из `persona/01_test_prompts.md` в Claude, сохрани ответы, потом промпт `persona/02_analysis_prompt.md` сделает из них стиль. Это нужно к фазе 04.
-4. Давай Codex промпты из `prompts/` строго по номерам, по одному. Каждый промпт = одна задача, одна ветка, один PR. После каждого проверяй пункт «Готово, когда».
-5. Если Codex застрял: не переписывай промпт, а дай ему `prompts/99_recovery.md`.
+Остановка инфраструктуры: `pnpm infra:down`.
 
-Один промпт занимает у Codex от 10 минут до пары часов. Все 154: реалистично 2-4 месяца работы одного человека с Codex (оценка, не замер).
+## Команды
+`pnpm build` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm format`
+
+## Как работать над проектом
+1. Правила для агента — `AGENTS.md` (Codex читает его перед каждой задачей).
+2. Промпты из `prompts/` давать строго по номерам: один промпт = одна ветка = один PR.
+3. Решения по стеку зафиксированы в `docs/DECISIONS.md`, история задач — `docs/CHANGELOG.md`.
+4. Если Codex застрял — `prompts/99_recovery.md`.
+
+## Статус
+Фаза 00 (каркас репозитория) готова: структура, конфиги, инфраструктура, CI. Далее — фазы по `prompts/INDEX.md`.

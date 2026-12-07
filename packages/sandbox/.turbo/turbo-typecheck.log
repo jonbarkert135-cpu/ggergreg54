@@ -1,0 +1,4 @@
+
+> @forge/sandbox@0.0.0 typecheck /workspace/packages/sandbox
+> tsc --noEmit
+
